@@ -1,0 +1,44 @@
+body {
+  background-image: url("../images/hero-background2.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+@media (width > 47.99875rem) {
+  body {
+    background-size: 135%;
+  }
+}
+
+@media (width > 90.06125rem) {
+  .kontakt-block {
+    padding: 6.25rem;
+  }
+}
+@media (width <= 90.06125rem) {
+  .kontakt-block {
+    padding: 3.125rem;
+  }
+}
+.kontakt-form {
+  text-align: center;
+  justify-items: center;
+}
+.kontakt-item {
+  text-align: center;
+  justify-items: center;
+}
+
+body {
+  background-image: url("../images/hero-background2.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+@media (width > 47.99875rem) {
+  body {
+    background-size: 135%;
+  }
+}

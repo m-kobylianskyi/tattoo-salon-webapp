@@ -1,0 +1,32 @@
+body {
+  background-image: url("../images/hero-background2.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+@media (width > 47.99875rem) {
+  body {
+    background-size: 135%;
+  }
+}
+
+.team-card-image {
+  height: clamp(10rem, 6.8137254902rem + 13.0718954248vw, 22.5rem);
+  border-radius: 5%;
+  object-fit: cover;
+  margin-bottom: 0.75rem;
+}
+@media (width <= 47.99875rem) {
+  .team-card-image {
+    width: 100%;
+    height: auto;
+  }
+}
+.team-card {
+  padding: 1rem;
+}
+.team-card-role {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,56 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}
+  Raven
+{% endblock %}
+{% block static %}
+<link rel="stylesheet" href={% static 'styles/startseite.css' %}>
+<script src="{% static 'scripts/startseite.js' %}" type="module" defer></script>
+{% endblock %}
+{% block content %}
+<section class="hero">
+        <video autoplay muted loop playsinline  class="hero-video">
+          <source src="{% static 'videos/background.mp4' %}" type="video/mp4" class="hero-video-source">
+        </video>
+        <div class="hero-body">
+          <h1 class="hero-title">Tatoo Studio</h1>
+          <p class="hero-text">Dein Studio für Tattoo</p>
+          <a href="kontakt/" class="hero-button button button--accent">Termin vereinbaren</a>
+        </div>
+</section>
+      <section class="team">
+        <h1>Unser Team</h1>
+        <div class="team-cards">
+          <div class="team-card">
+            <img src="{% static 'images/Max.jpg' %}" alt="" class="team-card-image">
+            <h3 class="team-card-name">Max Mustermann</h3>
+            <p class="team-card-role">Tattoo Künstler</p>
+          </div>
+          <div class="team-card">
+            <img src="{% static 'images/Anna.jpg' %}" alt="" class="team-card-image">
+            <h3 class="team-card-name">Anna Musterfrau</h3>
+            <p class="team-card-role">Tattoo Künstler</p>
+          </div>
+        </div>
+      </section>
+      <section class="portfolio">
+        <h1>Unsere Arbeiten</h1>
+        <div class="slider-container">
+          <button class="slider-prev" data-js-slider-prev> < </button>
+          <div class="slider" data-js-slider>
+            {% for slideritem in slideritems %}
+              <img src="{{ slideritem.image.url }}" alt="{{ slideritem.name }}" class="slider-item">
+            {% endfor %}
+          </div>
+          <button class="slider-next" data-js-slider-next> > </button>
+        </div>
+      </section>
+      <secction class="komm">
+        <video autoplay muted loop playsinline class="komm-video">
+          <source src="{% static 'videos/komm-video.mp4' %}" type="video/mp4" class="komm-video-source">
+        </video>
+        <div class="komm-body">
+          <h1> </h1>
+        </div>
+      </secction>
+{% endblock %}

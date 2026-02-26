@@ -1,0 +1,35 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}
+  Galerie
+{% endblock %}
+{% block static %}
+<link rel="stylesheet" href="{% static 'styles/galerie.css' %}">
+<script src="{% static 'scripts/galerie.js' %}" type="module" defer></script>
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-body">
+    <h1 class="hero-title">Unsere Galerie</h1>
+  </div>
+</section>
+<section class="galerie container" data-js-container>
+  <div class="container-inner">
+    <div class="container-body">
+      <div class="galerie-nav">
+        <button class="galerie-nav-button button" data-js-galerie-alles>Alles</button>
+        <button class="galerie-nav-button button" data-js-galerie-tattoos>Tattoos</button>
+        <button class="galerie-nav-button button" data-js-galerie-piercings>Piercings</button>
+        <button class="galerie-nav-button button" data-js-galerie-haar>Haar</button>
+      </div>
+      <div class="galerie-grid" data-js-galerie-grid>
+        {% for galerieitem in galerieitems %}
+        <div class="galerie-item" data-js-galerie-item data-category="{{ galerieitem.category }}">
+          <img src="{{ galerieitem.image.url }}" alt="{{ galerieitem.name }}" class="galerie-image">
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

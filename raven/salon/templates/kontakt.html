@@ -1,0 +1,61 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}
+  Kontakt
+{% endblock %}
+{% block static %}
+<link rel="stylesheet" href="{% static 'styles/kontakt.css' %}">
+<script src="{% static 'scripts/kontakt.js' %}" type="module" defer></script>
+{% endblock %}
+{% block content %}
+<section class="hero">
+        <div class="hero-body">
+          <h1 class="hero-title">Kontaktiere Uns</h1>
+        </div>
+    </section>
+      <section class="kontakt container">
+        <div class="container-inner">
+          <div class="container-body">
+            <div class="kontakt-block">
+            <h3>Kontakt</h3>
+            <div class="kontakt-item">
+                <h4>Adresse:</h4>
+                <p>Musterstraße <br>12345 Musterstadt</p>
+            </div>
+            <div class="kontakt-item">
+                <h4>Öffnungszeiten:</h4>
+                <p>Di-Fr: 12:00-18:00<br>
+                   Sa: 10:00-16:00<br>
+                   So & Mo: Geschlossen
+                </p>
+            </div>
+            <div class="kontakt-item">
+                <h4>Telefon:</h4>
+                <p>0000 0000000</p>
+            </div>
+        </div>
+        <div class="kontakt-block">
+            <div class="kontakt-form">
+                <h3>Kontaktformular</h3>
+                <form action="" class="kontakt-form">
+                    <div class="kontakt-form-group">
+                        <label for="name" class="kontakt-form-label">Name:</label><br>
+                        <input type="text" id="name" name="name" class="kontakt-form-input" required>
+                    </div>
+                    <div class="kontakt-form-group">
+                        <label for="email" class="kontakt-form-label">E-Mail:</label><br>
+                        <input type="email" id="email" name="email" class="kontakt-form-input" required>
+                    </div>
+                    <div class="kontakt-form-group">
+                        <label for="message" class="kontakt-form-label">Nachricht:</label><br>
+                        <textarea id="message" name="message" class="kontakt-form-textarea" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="kontakt-form-button button button--accent">Absenden</button>
+                </form>
+            </div>
+        </div>
+          </div>
+        
+        </div>
+      </section>
+{% endblock %}

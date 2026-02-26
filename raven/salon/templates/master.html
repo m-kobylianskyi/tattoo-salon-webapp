@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href ={% static 'styles/main.css' %}>
+    {% block static %}{% endblock %}
+    <script src="{% static 'scripts/main.js' %}" type="module" defer></script>
+  </head>
+  <body data-js-body>
+    <header class="header" data-js-header>
+      <div class="header-body">
+          <a href="/" class="header-logo logo" aria-label="Home" title="Home"><img src={% static 'images/logo.png' %} alt="" class="header-logo-image" width="160px" height="320px"></a>
+           <div class="header-overlay " data-js-header-overlay>
+              <nav class="header-menu"> 
+               <ul class="header-menu-list">
+                 <li class="header-menu-item"><a href="/" class="header-menu-link is-active">StartSeite</a></li>
+                 <li class="header-menu-item"><a href="/team/" class="header-menu-link">Team</a></li>
+                 <li class="header-menu-item"><a href="/galerie/" class="header-menu-link">Galerie</a></li>
+                 <li class="header-menu-item"><a href="/kontakt/" class="header-menu-link">Kontakt</a></li>
+               </ul>
+             </nav>
+             <a href="https://www.instagram.com/" class="header-menu-link"><svg class="icon header-icon-instagram" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="#ffffff"/></svg></a>
+           </div>
+          <button class="header-burger-button burger-button visible-mobile " type="button" aria-label="Open menu" title="Open menu" data-js-header-burger-button>
+            <span class="burger-button-line"></span>
+            <span class="burger-button-line"></span>
+            <span class="burger-button-line"></span>
+          </button>
+      </div>
+    </header>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer class="footer">
+        <div class="footer-body">
+          <nav class="footer-menu">
+              <ul class="footer-menu-list">
+                <li class="footer-menu-item">
+                  <h6>Kontakt</h6>
+                </li>
+                <li class="footer-menu-item">Adresse:</li>
+                <li class="footer-menu-item">Musterstraße 1</li>
+                <li class="footer-menu-item">12345 Musterstadt</li>
+                <li class="footer-menu-item">Öffnungszeiten:</li>
+                <li class="footer-menu-item">Di-Fr: 12:00-18:00</li>
+                <li class="footer-menu-item">Sa: 10:00-16:00</li>
+                <li class="footer-menu-item">So & Mo: Geschlossen</li>
+                <li class="footer-menu-item">Telefon: 0000 0000000</li>
+                <li class="footer-menu-item">
+                  <div>
+                    <a href="https://www.instagram.com/">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="#ffffff"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/">
+                    <svg fill="#ffffff" height="24px" width="24px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-337 273 123.5 256" xml:space="preserve" stroke="#ffffff"><path d="M-260.9,327.8c0-10.3,9.2-14,19.5-14c10.3,0,21.3,3.2,21.3,3.2l6.6-39.2c0,0-14-4.8-47.4-4.8c-20.5,0-32.4,7.8-41.1,19.3 c-8.2,10.9-8.5,28.4-8.5,39.7v25.7H-337V396h26.5v133h49.6V396h39.3l2.9-38.3h-42.2V327.8z"/></svg>
+                    </a>
+                  </div>
+              </li>
+              </ul>
+              <ul class="footer-menu-list">
+                <li class="footer-menu-item">
+                  <h6>Informationen</h6>
+                </li>
+                <li class="footer-menu-item">
+                  <a href="/impressum/" class="footer-menu-link">Impressum</a>
+                </li>
+                <li class="footer-menu-item">
+                  <a href="/datenschutz/" class="footer-menu-link">Datenschutz</a>
+                </li>
+                <li class="footer-menu-item">
+                  <a href="/agbs/" class="footer-menu-link">AGBs</a>
+                </li>
+              </ul>
+          </nav>
+        </div>
+        <div class="footer-extra">
+          <p class="footer-extra-text">© <time datetime="2025">2025</time>  Tattoo Salon. All rights reserved.</p>
+        </div>
+    </footer>
+  </body>
+</html>
